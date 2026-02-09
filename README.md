@@ -1,7 +1,7 @@
-# Bank IS
+# course project
 
 1) `docker compose up -d`
-2) `npm install`
+2) `npm install` (Запуск первый раз)
 3) `copy .env.example .env`
 4) `npm run initdb`
 5) `npm run dev`
