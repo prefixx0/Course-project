@@ -1,0 +1,85 @@
+<%- include("partials/header", { title, user }) %>
+
+<div class="hero">
+  <div>
+    <h2><%= title %></h2>
+    <% if (subtitle) { %><p><%= subtitle %></p><% } %>
+  </div>
+</div>
+
+<% if (message && message.type === "ok") { %>
+  <div class="msg ok"><%= message.text %></div>
+<% } %>
+<% if (message && message.type === "err") { %>
+  <div class="msg err"><%= message.text %></div>
+<% } %>
+
+<% if (form) { %>
+  <div class="section">
+    <h3>Добавление</h3>
+    <form class="card" method="post" action="<%= form.action %>">
+      <div class="form">
+        <% form.fields.forEach(f => { %>
+          <div class="field <%= f.width || "" %>">
+            <label><%= f.label %></label>
+            <% if (f.type === "select") { %>
+              <select name="<%= f.name %>" <%= f.required ? "required" : "" %>>
+                <% f.options.forEach(o => { %>
+                  <option value="<%= o.value %>"><%= o.label %></option>
+                <% }) %>
+              </select>
+            <% } else if (f.type === "textarea") { %>
+              <textarea name="<%= f.name %>" placeholder="<%= f.placeholder || "" %>" <%= f.required ? "required" : "" %>></textarea>
+            <% } else { %>
+              <input name="<%= f.name %>" type="<%= f.type || "text" %>" placeholder="<%= f.placeholder || "" %>" <%= f.required ? "required" : "" %>/>
+            <% } %>
+          </div>
+        <% }) %>
+        <div class="field w12">
+          <button class="btn primary" type="submit"><%= form.submitText || "Сохранить" %></button>
+          <% if (form.hint) { %><div class="hint"><%= form.hint %></div><% } %>
+        </div>
+      </div>
+    </form>
+  </div>
+<% } %>
+
+<div class="section">
+  <h3>Список</h3>
+  <div class="tablewrap">
+    <table>
+      <thead>
+  <tr>
+    <% headers.forEach(h => { %><th><%= h %></th><% }) %>
+    <% if (title === "Пользователи системы") { %>
+      <th>Действия</th>
+    <% } %>
+  </tr>
+</thead>
+
+      <tbody>
+  <% rows.forEach(r => { %>
+    <tr>
+      <% r.forEach(c => { %><td><%= c %></td><% }) %>
+
+      <% if (title === "Пользователи системы") { %>
+        <td class="actions">
+          <form method="post"
+                action="/users_page/<%= r[0] %>/delete"
+                onsubmit="return confirm('Удалить пользователя?')">
+            <button class="icon-btn danger" type="submit" title="Удалить">
+              🗑
+            </button>
+          </form>
+        </td>
+      <% } %>
+
+    </tr>
+  <% }) %>
+</tbody>
+
+    </table>
+  </div>
+</div>
+
+<%- include("partials/footer") %>

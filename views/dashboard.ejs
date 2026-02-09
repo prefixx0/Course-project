@@ -1,0 +1,32 @@
+<%- include("partials/header", { title, user }) %>
+
+<div class="hero">
+  <div>
+    <h2>Панель управления</h2>
+    <p>Ведение клиентов, счетов, операций и кредитов. Все действия фиксируются в аудите.</p>
+  </div>
+  <div class="card" style="min-width: 260px;">
+    <div style="color:var(--muted); font-size:12px;">Текущий пользователь</div>
+    <div class="kpi"><%= user.username %></div>
+  </div>
+</div>
+
+<div class="cards">
+  <div class="card">
+    <h3>Клиенты</h3>
+    <p>Создание карточек клиентов и учет контактных данных.</p>
+    <a class="btn" href="/clients_page" style="margin-top:10px;">Открыть</a>
+  </div>
+  <div class="card">
+    <h3>Счета</h3>
+    <p>Открытие счетов, просмотр балансов и статусов.</p>
+    <a class="btn" href="/accounts_page" style="margin-top:10px;">Открыть</a>
+  </div>
+  <div class="card">
+    <h3>Операции</h3>
+    <p>Пополнения, снятия и переводы с автоматическим изменением баланса.</p>
+    <a class="btn" href="/operations_page" style="margin-top:10px;">Открыть</a>
+  </div>
+</div>
+
+<%- include("partials/footer") %>

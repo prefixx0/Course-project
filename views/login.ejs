@@ -1,0 +1,30 @@
+<%- include("partials/header", { title, user }) %>
+
+<div class="hero">
+  <div>
+    <h2>Вход в систему</h2>
+    <p>Введите логин и пароль для доступа к функциям. Права зависят от роли пользователя.</p>
+  </div>
+</div>
+
+<% if (error) { %>
+  <div class="msg err"><%= error %></div>
+<% } %>
+
+<form class="card" method="post" action="/login">
+  <div class="form">
+    <div class="field w6">
+      <label>Логин</label>
+      <input name="username" placeholder="например, admin" required/>
+    </div>
+    <div class="field w6">
+      <label>Пароль</label>
+      <input name="password" type="password" placeholder="••••••••" required/>
+    </div>
+    <div class="field w12">
+      <button class="btn primary" type="submit">Войти</button>
+    </div>
+  </div>
+</form>
+
+<%- include("partials/footer") %>
